@@ -16,7 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
+import com.labteto.dshmobile.ui.screens.code.CodeTabScreen
 import androidx.compose.ui.Modifier
 
 enum class BholaTab {
@@ -56,18 +56,8 @@ fun BholaNavShell(onOpenSettings: () -> Unit) {
         ) {
             when (selectedTab) {
                 BholaTab.Chat -> MainScreen(onOpenSettings = onOpenSettings)
-                BholaTab.Code -> CodePlaceholderScreen()
+                BholaTab.Code -> CodeTabScreen()
             }
         }
-    }
-}
-
-@Composable
-fun CodePlaceholderScreen() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text("Code tab — coming soon")
     }
 }
