@@ -50,7 +50,7 @@ if ($cs) {
 try {
     # 2. Run Gradle build inside Codespace
     Write-Step 2 "Building :app:assembleGithubDebug in Codespace ($csName)..."
-    gh codespace ssh --codespace $csName -- "bash -l -c 'cd /workspaces/bhola-agent-code && ./gradlew :app:assembleGithubDebug'"
+    gh codespace ssh --codespace $csName -- "bash -l -c 'export JAVA_HOME=`$(dirname `$(dirname `$(readlink -f `$(command -v java || find /usr/lib/jvm /usr/local /opt -maxdepth 4 -name java -type f 2>/dev/null | head -n1)))); export PATH=`"`$JAVA_HOME/bin:`$PATH`"; cd /workspaces/bhola-agent-code && ./gradlew :app:assembleGithubDebug'"
     if ($LASTEXITCODE -ne 0) {
         Write-Error "Gradle build failed inside Codespace."
     }

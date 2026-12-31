@@ -1,20 +1,16 @@
 {
   "name": "Bhola Agent / Code (Android)",
   "image": "mcr.microsoft.com/devcontainers/java:17-bookworm",
-  "features": {
-    "ghcr.io/devcontainers-extra/features/android-sdk:1": {
-      "platforms": "android-35,android-36",
-      "buildTools": "35.0.0",
-      "cmdlineTools": "latest"
-    }
-  },
   "hostRequirements": {
     "cpus": 4,
     "memory": "16gb"
   },
   "remoteEnv": {
+    "ANDROID_HOME": "/usr/local/android-sdk",
+    "ANDROID_SDK_ROOT": "/usr/local/android-sdk",
     "GRADLE_OPTS": "-Xmx4g -XX:+UseParallelGC"
   },
+  "postCreateCommand": "sudo mkdir -p /usr/local/android-sdk/cmdline-tools && curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdline-tools.zip && sudo unzip -q /tmp/cmdline-tools.zip -d /usr/local/android-sdk/cmdline-tools && sudo mv /usr/local/android-sdk/cmdline-tools/cmdline-tools /usr/local/android-sdk/cmdline-tools/latest && rm /tmp/cmdline-tools.zip && yes | sudo /usr/local/android-sdk/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null && sudo /usr/local/android-sdk/cmdline-tools/latest/bin/sdkmanager 'platform-tools' 'platforms;android-35' 'platforms;android-36' 'build-tools;35.0.0'",
   "customizations": {
     "vscode": {
       "extensions": [
