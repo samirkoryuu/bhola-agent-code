@@ -50,7 +50,7 @@ if ($cs) {
 try {
     # 2. Run Gradle build inside Codespace
     Write-Step 2 "Building :app:assembleGithubDebug in Codespace ($csName)..."
-    gh codespace ssh --codespace $csName -- "cd /workspaces/bhola-agent-code && ./gradlew :app:assembleGithubDebug"
+    gh codespace ssh --codespace $csName -- "bash -l -c 'cd /workspaces/bhola-agent-code && ./gradlew :app:assembleGithubDebug'"
     if ($LASTEXITCODE -ne 0) {
         Write-Error "Gradle build failed inside Codespace."
     }
