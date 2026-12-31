@@ -1,6 +1,11 @@
 {
   "name": "Bhola Agent / Code (Android)",
   "image": "mcr.microsoft.com/devcontainers/java:17-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": {
+      "version": "latest"
+    }
+  },
   "hostRequirements": {
     "cpus": 4,
     "memory": "16gb"
