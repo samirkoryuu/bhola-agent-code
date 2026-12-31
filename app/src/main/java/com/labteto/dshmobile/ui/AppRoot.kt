@@ -67,7 +67,7 @@ import com.labteto.dshmobile.ui.screens.connect.ConnectScreen
 import com.labteto.dshmobile.ui.adaptive.FormPane
 import com.labteto.dshmobile.ui.addons.LocalUiAddonsHost
 import com.labteto.dshmobile.ui.addons.rememberUiAddonsHost
-import com.labteto.dshmobile.ui.screens.main.MainScreen
+import com.labteto.dshmobile.ui.screens.main.BholaNavShell
 import com.labteto.dshmobile.ui.screens.pair.PairScreen
 import com.labteto.dshmobile.ui.screens.settings.SettingsScreen
 import com.labteto.dshmobile.ui.theme.AccentPalette
@@ -182,7 +182,7 @@ fun AppRoot(viewModel: AppViewModel = hiltViewModel()) {
                     // wide window, instead of stretched edge to edge across a tablet.
                     RootRoute.Settings -> FormPane { SettingsScreen(onClose = { showSettings = false }) }
                     RootRoute.Pair -> FormPane { PairScreen(onClose = { showPair = false }, prefillUrl = pairUrl) }
-                    RootRoute.Main -> MainScreen(onOpenSettings = { showSettings = true })
+                    RootRoute.Main -> BholaNavShell(onOpenSettings = { showSettings = true })
                     RootRoute.Connect -> FormPane {
                         ConnectScreen(
                             onOpenSettings = { showSettings = true },
