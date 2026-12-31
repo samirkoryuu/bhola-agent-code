@@ -34,7 +34,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.labteto.dshmobile"
+        applicationId = "com.koryuu.bholacode"
         minSdk = 26
         targetSdk = 36
         versionCode = dshVersionCode
