@@ -1,0 +1,28 @@
+name: Build Debug APK
+
+on:
+  push:
+    branches: [main, bhola-ui]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Assemble GitHub Debug APK
+        run: ./gradlew :app:assembleGithubDebug --stacktrace
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: bhola-code-debug
+          path: app/build/outputs/apk/github/debug/*.apk

@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Dark dragon head silhouette -->
+    <path
+        android:fillColor="#161B22"
+        android:strokeColor="#262D38"
+        android:strokeWidth="2"
+        android:pathData="M48,18 C30,18 18,32 18,50 C18,68 30,80 48,80 C66,80 78,68 78,50 C78,32 66,18 48,18 Z" />
+    <!-- Left horn with glowing cyan tip -->
+    <path
+        android:fillColor="#262D38"
+        android:pathData="M30,24 L20,8 L36,18 Z" />
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M24,14 L20,8 L27,12 Z" />
+    <!-- Right horn with glowing cyan tip -->
+    <path
+        android:fillColor="#262D38"
+        android:pathData="M66,24 L76,8 L60,18 Z" />
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M72,14 L76,8 L69,12 Z" />
+    <!-- Amber eyes -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M36,48 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M60,48 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+    <!-- Subtle cyan snout accent -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M44,62 L52,62 L48,66 Z" />
+</vector>
